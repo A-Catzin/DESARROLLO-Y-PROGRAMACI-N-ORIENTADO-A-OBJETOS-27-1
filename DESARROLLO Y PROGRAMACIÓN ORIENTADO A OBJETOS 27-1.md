@@ -5,6 +5,13 @@
 - [Parcial 2](<Parcial_2/Parcial_2.md>)
 - [Parcial 3](<Parcial_3/Parcial_3.md>)
 
+## Proyecto Final
+- [Documentación del Proyecto Final (Markdown)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.md>)
+- [Documentación del Proyecto Final (PDF TUP)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.pdf>)
+- [Documentación del Proyecto Final (DOCX TUP)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.docx>)
+- [Programa Principal (`main.py`)](<Proyecto_Final/sistema_asignacion/main.py>)
+- [Rúbrica del Proyecto Final](<Proyecto_Final/RUBRICA PROYECTO FINAL.pdf>)
+
 ## Proyecto
 - [Proyecto (Índice general)](<proyecto/Proyecto.md>)
 - [Instrucciones y Reglas del Proyecto](<proyecto/requerimientos/Instrucciones_Proyecto.md>)
