@@ -8,7 +8,7 @@ from Grupo import Grupo
 
 
 def crear_datos():
-    coord_isc = Coordinador("Merit Bazan", "merit@uni.edu.mx", "Ing. Sistemas")
+    coord_isc = Coordinador("Eslivet Aguilar", "eslivet@uni.edu.mx", "Ing. Sistemas")
     coord_adm = Coordinador("Brayan Sayas", "brayan@uni.edu.mx", "Administración")
     doc1 = Docente("Carlos Hernández", "carlos@uni.edu.mx", ["Programación", "Bases de Datos"], 10)
     doc2 = Docente("Elena Torres", "elena@uni.edu.mx", ["Redes"], 12)
