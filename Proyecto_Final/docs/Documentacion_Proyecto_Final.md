@@ -99,9 +99,13 @@ En la coordinación académica universitaria, la planeación de cada cuatrimestr
 
 ![Figura 2. Diagrama de Clases UML del Sistema de Asignación de Clases.](img/diagrama_clases.png){ancho=14.6}
 
-## 5.2 Diagrama 3 — [PENDIENTE]
+\pagebreak
 
-El tercer diagrama solicitado en la rúbrica queda pendiente de confirmar el tipo requerido por el docente (por ejemplo, Diagrama de Secuencia del proceso de asignación o Diagrama de Actividades).
+## 5.2 Diagrama 3 — Diagrama de Flujo (Proceso de Asignación)
+
+El siguiente diagrama representa el flujo paso a paso del método `Grupo.asignar(...)` con simbología estándar (óvalos de inicio/fin, paralelogramo de entrada, rombos de decisión y rectángulos de proceso) y su manejo controlado de excepciones mediante `ErrorAsignacion`:
+
+![Figura 3. Diagrama de Flujo del proceso de asignación de clases y manejo de excepciones.](img/diagrama_flujo.png){ancho=13.5}
 
 \pagebreak
 
@@ -123,4 +127,4 @@ El tercer diagrama solicitado en la rúbrica queda pendiente de confirmar el tip
 
 ## 6.2 Captura de Ejecución y Validación en Vivo
 
-![Figura 3. Ejecución de pruebas unitarias (unittest) y demostración automática en terminal.](img/captura_ejecucion.png){ancho=13.5}
+![Figura 4. Ejecución de pruebas unitarias (unittest) y demostración automática en terminal.](img/captura_ejecucion.png){ancho=13.5}
