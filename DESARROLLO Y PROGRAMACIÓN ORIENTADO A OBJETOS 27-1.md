@@ -9,6 +9,8 @@
 - [Documentación del Proyecto Final (Markdown)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.md>)
 - [Documentación del Proyecto Final (PDF TUP)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.pdf>)
 - [Documentación del Proyecto Final (DOCX TUP)](<Proyecto_Final/docs/Documentacion_Proyecto_Final.docx>)
+- [Presentación HTML para Exposición](<Proyecto_Final/docs/Presentacion_Proyecto_Final.html>)
+- [Guía de Archivos y Herencia del Código (Markdown)](<Proyecto_Final/docs/Guia_Archivos_Codigo.md>)
 - [Programa Principal (`main.py`)](<Proyecto_Final/sistema_asignacion/main.py>)
 - [Rúbrica del Proyecto Final](<Proyecto_Final/RUBRICA PROYECTO FINAL.pdf>)
 

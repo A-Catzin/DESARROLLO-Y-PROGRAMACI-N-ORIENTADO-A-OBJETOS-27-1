@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Asignación de Clases · Proyecto Final POO</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --surface: #111c33;
+    --card: #162340;
+    --navy: #1e3a8a;
+    --blue: #2563eb;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.22);
+    --green: #4ade80;
+    --red: #f87171;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #060a14;
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    transition: width 0.28s ease;
+    z-index: 1000;
+  }
+
+  .slide-deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  @media (min-width: 769px) {
+    .slide-deck {
+      max-width: calc(100vh * 16 / 9);
+      max-height: calc(100vw * 9 / 16);
+      margin: auto;
+      position: absolute;
+      inset: 0;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+    padding: 36px 52px 58px 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    flex-shrink: 0;
+  }
+
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  h1, h2 {
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .slide-header h2 {
+    font-size: clamp(22px, 2.5vw, 34px);
+    color: var(--text);
+  }
+
+  .badge-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #dbeafe;
+    background: rgba(37, 99, 235, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+
+  .slide-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  /* Portada */
+  .cover {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #091124 0%, #1e3a8a 65%, #1d4ed8 100%);
+  }
+
+  .cover-tag {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #bae6fd;
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .cover h1 {
+    font-size: clamp(32px, 4vw, 54px);
+    color: #ffffff;
+    margin-top: 10px;
+  }
+
+  .cover-sub {
+    font-size: clamp(16px, 1.6vw, 22px);
+    color: #bfdbfe;
+    margin-bottom: 10px;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    width: 100%;
+    max-width: 980px;
+    background: rgba(11, 18, 32, 0.68);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 14px;
+    padding: 22px 28px;
+    text-align: left;
+  }
+
+  .cover-grid h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .cover-grid ul {
+    list-style: none;
+    font-size: clamp(14px, 1.35vw, 17px);
+    line-height: 1.75;
+    color: #e2e8f0;
+  }
+
+  .mat {
+    color: #93c5fd;
+    font-weight: 700;
+  }
+
+  /* Tarjetas y grillas */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    height: 100%;
+    max-height: 460px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 12px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .card.warn {
+    border-top-color: var(--red);
+  }
+
+  .card.ok {
+    border-top-color: var(--green);
+  }
+
+  .card h3 {
+    font-size: clamp(17px, 1.6vw, 22px);
+    color: #ffffff;
+  }
+
+  .card ul {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .card li strong {
+    color: #ffffff;
+  }
+
+  /* Grilla de 6 reglas de negocio */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rule-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rule-id {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.8px;
+  }
+
+  .rule-code {
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    background: rgba(248, 113, 113, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .rule-code.safe {
+    background: rgba(74, 222, 128, 0.14);
+    color: #86efac;
+    border-color: rgba(74, 222, 128, 0.35);
+  }
+
+  .rule-card h4 {
+    font-size: 16px;
+    color: #ffffff;
+  }
+
+  .rule-card p {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  /* Contenedor de diagramas */
+  .diagram-frame {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    border: 2px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .diagram-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Franja resumen POO (Slide 5) */
+  .pills-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .pill strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .pill span {
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+
+  /* Slide 7: Demo en vivo */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .demo-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .demo-step span {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .demo-step h3 {
+    font-size: 18px;
+    color: #ffffff;
+  }
+
+  .demo-step p {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .cmd-banner {
+    background: #060b16;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    color: #7dd3fc;
+  }
+
+  /* Controles inferiores */
+  .nav-bar {
+    position: absolute;
+    bottom: 14px;
+    left: 52px;
+    right: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 500;
+    pointer-events: none;
+  }
+
+  .nav-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .nav-btn {
+    background: rgba(17, 28, 51, 0.85);
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--blue);
+    border-color: var(--accent);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .counter {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+    min-width: 48px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="slide-deck" id="deck">
+
+  <!-- SLIDE 1: PORTADA -->
+  <section class="slide cover active">
+    <div class="cover-tag">Tecnológico Universitario Playacar · 7MO Cuatrimestre</div>
+    <h1>Sistema de Asignación de Clases</h1>
+    <p class="cover-sub">Desarrollo y Programación Orientado a Objetos 27-1 · Proyecto Final</p>
+
+    <div class="cover-grid">
+      <div>
+        <h3>Integrantes del Equipo</h3>
+        <ul>
+          <li>Angel Ricardo Teh Catzin — <span class="mat">7433</span></li>
+          <li>Alejandro Ramirez Perez — <span class="mat">7507</span></li>
+          <li>Ever Lopez Panti — <span class="mat">7335</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Datos Académicos</h3>
+        <ul>
+          <li><strong>Carrera:</strong> Ing. Sistemas Computacionales</li>
+          <li><strong>Docente:</strong> Emmanuel Andres Martinez Lopez</li>
+          <li><strong>Arquitectura:</strong> 6 Clases (.py) + main + pruebas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEMA Y SOLUCIÓN -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">1. Levantamiento del Caso Real</div>
+        <h2>Problemática y Alcance de la Solución</h2>
+      </div>
+      <div class="badge-num">02 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="card warn">
+          <h3>Problema en Coordinación Académica</h3>
+          <ul>
+            <li><strong>Cruces de horario:</strong> clases traslapadas en el mismo grupo, día y módulo.</li>
+            <li><strong>Perfil incompatible:</strong> asignar materias sin validar la especialidad del docente.</li>
+            <li><strong>Sobrecarga laboral:</strong> exceder las horas semanales máximas de un profesor.</li>
+            <li><strong>Falta de control y trazabilidad:</strong> ediciones en grupos cerrados o pérdida de historial al cancelar.</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h3>Nuestra Solución en Python (POO)</h3>
+          <ul>
+            <li><strong>Núcleo modular:</strong> 1 clase por archivo con responsabilidades separadas.</li>
+            <li><strong>Encapsulamiento estricto:</strong> atributos privados, <code>@property</code> y validaciones con <code>raise</code>.</li>
+            <li><strong>Validación automática:</strong> bloquea choques, exceso de carga y accesos de otra carrera.</li>
+            <li><strong>Control de errores:</strong> excepciones personalizadas capturadas limpiamente con <code>try-except</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: REGLAS DE NEGOCIO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">2. Requisitos y Reglas del Dominio</div>
+        <h2>Reglas de Negocio Implementadas</h2>
+      </div>
+      <div class="badge-num">03 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-01</span>
+            <span class="rule-code">PERMISO_DENEGADO</span>
+          </div>
+          <h4>Alcance por Carrera</h4>
+          <p>Un coordinador solo puede asignar o cancelar clases en grupos que pertenezcan a su propia carrera.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-02</span>
+            <span class="rule-code">GRUPO_CERRADO</span>
+          </div>
+          <h4>Estados Editables</h4>
+          <p>Solo se permiten cambios en grupos <strong>draft</strong> o <strong>review</strong>; los estados <strong>final</strong> y <strong>archived</strong> bloquean mutaciones.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-03</span>
+            <span class="rule-code">PERFIL_INCOMPATIBLE</span>
+          </div>
+          <h4>Perfil Docente</h4>
+          <p>El docente debe contar con el perfil requerido por la materia antes de poder registrarse la asignación.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-04</span>
+            <span class="rule-code">CARGA_EXCEDIDA</span>
+          </div>
+          <h4>Tope de Carga Horaria</h4>
+          <p>La suma de horas semanales activas nunca puede superar las <strong>horas máximas</strong> del docente.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-05</span>
+            <span class="rule-code">CONFLICTO_HORARIO</span>
+          </div>
+          <h4>Horarios y Módulos</h4>
+          <p>Módulos <strong>1 y 2</strong> distintos pueden coexistir en el mismo horario; mismo módulo o <strong>Sin módulo</strong> genera choque.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-top">
+            <span class="rule-id">RN-06</span>
+            <span class="rule-code safe">HISTORIAL CONSERVADO</span>
+          </div>
+          <h4>Cancelación Segura</h4>
+          <p>Cancelar cambia el estado a <strong>cancelada</strong>, libera horario y resta horas al docente sin borrar el registro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: DIAGRAMA 1 CASOS DE USO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">3. Análisis Orientado a Objetos · Diagrama 1</div>
+        <h2>Diagrama de Casos de Uso</h2>
+      </div>
+      <div class="badge-num">04 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="diagram-frame">
+        <img src="img/casos_uso.png" alt="Diagrama de Casos de Uso">
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: DIAGRAMA 2 CLASES UML + PILARES POO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">4. Diseño Orientado a Objetos · Diagrama 2</div>
+        <h2>Diagrama de Clases UML y Pilares POO</h2>
+      </div>
+      <div class="badge-num">05 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="diagram-frame">
+        <img src="img/diagrama_clases.png" alt="Diagrama de Clases UML">
+      </div>
+      <div class="pills-row">
+        <div class="pill">
+          <strong>Herencia + super()</strong>
+          <span>Persona → Docente / Coordinador</span>
+        </div>
+        <div class="pill">
+          <strong>Encapsulamiento</strong>
+          <span>Atributos __ y @property con raise</span>
+        </div>
+        <div class="pill">
+          <strong>Polimorfismo</strong>
+          <span>describir() y obtener_permisos()</span>
+        </div>
+        <div class="pill">
+          <strong>Sobrecarga (3)</strong>
+          <span>+ (__add__), * (__mul__), == (__eq__)</span>
+        </div>
+        <div class="pill">
+          <strong>Excepción Propia</strong>
+          <span>ErrorAsignacion + try-except</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: DIAGRAMA 3 FLUJO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">5. Diseño del Proceso · Diagrama 3</div>
+        <h2>Diagrama de Flujo (Asignación y Excepciones)</h2>
+      </div>
+      <div class="badge-num">06 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="diagram-frame">
+        <img src="img/diagrama_flujo.png" alt="Diagrama de Flujo">
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: DEMOSTRACIÓN EN VIVO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">6. Implementación y Pruebas</div>
+        <h2>Demostración en Vivo (Código y Terminal)</h2>
+      </div>
+      <div class="badge-num">07 / 07</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="demo-grid">
+        <div class="demo-step">
+          <span>Paso 1 · Arquitectura Modular</span>
+          <h3>6 Clases + main + Pruebas</h3>
+          <p>Revisión de archivos independientes (Persona, Docente, Coordinador, Asignacion, Grupo, ErrorAsignacion) con importaciones limpias.</p>
+        </div>
+        <div class="demo-step">
+          <span>Paso 2 · Pruebas Automatizadas</span>
+          <h3>5 Pruebas Unitarias (unittest)</h3>
+          <p>Validación automática de encapsulamiento, polimorfismo, sobrecarga de operadores, reglas de negocio y cancelación.</p>
+        </div>
+        <div class="demo-step">
+          <span>Paso 3 · Flujo Demostrativo (--demo)</span>
+          <h3>Casos Válidos y Errores Controlados</h3>
+          <p>Ejecución en vivo de asignaciones con módulos 1 y 2, suma/multiplicación de horas y captura de las 5 excepciones de negocio.</p>
+        </div>
+        <div class="demo-step">
+          <span>Paso 4 · Menú Interactivo</span>
+          <h3>Operación en Tiempo Real</h3>
+          <p>Consulta de personal, alta manual de clases, detección de choques y cancelación conservando el historial del grupo.</p>
+        </div>
+      </div>
+
+      <div class="cmd-banner">
+        <span>$ python3 -m unittest discover -s Proyecto_Final/sistema_asignacion -v</span>
+        <span>$ python3 Proyecto_Final/sistema_asignacion/main.py --demo</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <span class="nav-hint">Teclas: ← / → o Espacio para avanzar · F para pantalla completa</span>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" type="button">← Anterior</button>
+      <span class="counter" id="counter">1 / 7</span>
+      <button class="nav-btn" id="nextBtn" type="button">Siguiente →</button>
+      <button class="nav-btn" id="fsBtn" type="button">Pantalla completa</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const progressBar = document.getElementById("progressBar");
+  const counter = document.getElementById("counter");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const fsBtn = document.getElementById("fsBtn");
+  let current = 0;
+
+  function showSlide(index, updateHash = true) {
+    const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
+    slides[current].classList.remove("active");
+    current = safeIndex;
+    slides[current].classList.add("active");
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    if (updateHash) {
+      history.replaceState(null, "", `#${current + 1}`);
+    }
+  }
+
+  function syncFromHash() {
+    const n = parseInt(window.location.hash.replace("#", ""), 10);
+    if (!Number.isNaN(n) && n >= 1 && n <= slides.length) {
+      showSlide(n - 1, false);
+    }
+  }
+
+  prevBtn.addEventListener("click", () => showSlide(current - 1));
+  nextBtn.addEventListener("click", () => showSlide(current + 1));
+  fsBtn.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
+      e.preventDefault();
+      showSlide(current - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      showSlide(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      showSlide(slides.length - 1);
+    } else if (e.key.toLowerCase() === "f") {
+      fsBtn.click();
+    }
+  });
+
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
+  if (!window.location.hash) {
+    showSlide(0, false);
+  }
+</script>
+</body>
+</html>
