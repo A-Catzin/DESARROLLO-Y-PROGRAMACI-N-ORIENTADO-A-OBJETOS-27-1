@@ -127,3 +127,13 @@ El siguiente diagrama representa el flujo paso a paso del método `Grupo.asignar
 ## 6.2 Captura de Ejecución y Validación en Vivo
 
 ![Figura 4. Ejecución de pruebas unitarias (unittest) y demostración automática en terminal.](img/captura_ejecucion.png){ancho=13.5}
+
+\pagebreak
+
+# 7. Evidencia del Levantamiento del Caso Real
+
+Las siguientes capturas documentan el levantamiento realizado directamente sobre la operación actual de Coordinación Académica, donde la planeación de horarios, materias, docentes y aulas se gestiona mediante múltiples hojas de cálculo dispersas en Google Drive:
+
+![Figura 5. Evidencia del levantamiento: carpeta de Google Drive de Coordinación con múltiples hojas de cálculo y copias de horarios.](img/evidencia_drive_coordinacion.png){ancho=14.8}
+
+![Figura 6. Evidencia del levantamiento: formato actual en hoja de cálculo para asignar materias, docentes, horarios y aulas.](img/evidencia_horario_excel.png){ancho=14.8}

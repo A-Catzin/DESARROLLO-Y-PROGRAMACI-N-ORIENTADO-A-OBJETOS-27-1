@@ -317,6 +317,12 @@
     max-height: 100%;
     object-fit: contain;
     display: block;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+
+  .diagram-frame img:hover {
+    transform: scale(1.01);
   }
 
   /* Franja resumen POO (Slide 5) */
@@ -394,6 +400,153 @@
     font-family: Consolas, monospace;
     font-size: 14px;
     color: #7dd3fc;
+  }
+
+  .evidence-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .evidence-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px 10px 12px;
+  }
+
+  .evidence-item p {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #bae6fd;
+    flex-shrink: 0;
+  }
+
+  .evidence-img-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .evidence-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+
+  .evidence-img-wrap img:hover {
+    transform: scale(1.01);
+  }
+
+  /* Visor modal con zoom */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(6, 10, 20, 0.94);
+    display: none;
+    flex-direction: column;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .lightbox-caption {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lb-btn {
+    background: var(--card);
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lb-btn:hover {
+    background: var(--blue);
+    border-color: var(--accent);
+  }
+
+  .lb-zoom-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .lightbox-stage {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  #lightboxImg {
+    max-width: 92vw;
+    max-height: 82vh;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    transform-origin: center center;
+    user-select: none;
+    -webkit-user-drag: none;
+    cursor: zoom-in;
+  }
+
+  #lightboxImg.zoomed {
+    cursor: grab;
+  }
+
+  #lightboxImg.dragging {
+    cursor: grabbing;
   }
 
   /* Controles inferiores */
@@ -491,7 +644,7 @@
         <div class="kicker">1. Levantamiento del Caso Real</div>
         <h2>Problemática y Alcance de la Solución</h2>
       </div>
-      <div class="badge-num">02 / 07</div>
+      <div class="badge-num">02 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -525,7 +678,7 @@
         <div class="kicker">2. Requisitos y Reglas del Dominio</div>
         <h2>Reglas de Negocio Implementadas</h2>
       </div>
-      <div class="badge-num">03 / 07</div>
+      <div class="badge-num">03 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -589,7 +742,7 @@
         <div class="kicker">3. Análisis Orientado a Objetos · Diagrama 1</div>
         <h2>Diagrama de Casos de Uso</h2>
       </div>
-      <div class="badge-num">04 / 07</div>
+      <div class="badge-num">04 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -606,7 +759,7 @@
         <div class="kicker">4. Diseño Orientado a Objetos · Diagrama 2</div>
         <h2>Diagrama de Clases UML y Pilares POO</h2>
       </div>
-      <div class="badge-num">05 / 07</div>
+      <div class="badge-num">05 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -645,7 +798,7 @@
         <div class="kicker">5. Diseño del Proceso · Diagrama 3</div>
         <h2>Diagrama de Flujo (Asignación y Excepciones)</h2>
       </div>
-      <div class="badge-num">06 / 07</div>
+      <div class="badge-num">06 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -662,7 +815,7 @@
         <div class="kicker">6. Implementación y Pruebas</div>
         <h2>Demostración en Vivo (Código y Terminal)</h2>
       </div>
-      <div class="badge-num">07 / 07</div>
+      <div class="badge-num">07 / 08</div>
     </div>
 
     <div class="slide-body">
@@ -696,16 +849,60 @@
     </div>
   </section>
 
+  <!-- SLIDE 8: EVIDENCIA DEL LEVANTAMIENTO REAL -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">7. Evidencia del Caso Real</div>
+        <h2>Evidencia del Levantamiento en Coordinación Académica</h2>
+      </div>
+      <div class="badge-num">08 / 08</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="evidence-stack">
+        <div class="evidence-item">
+          <p>1. Carpeta de Google Drive de Coordinación con múltiples archivos y copias de horarios por ciclo.</p>
+          <div class="evidence-img-wrap">
+            <img src="img/evidencia_drive_coordinacion.png" alt="Evidencia carpeta Drive Coordinación">
+          </div>
+        </div>
+        <div class="evidence-item">
+          <p>2. Formato actual en hoja de cálculo donde se asignan materias, docentes, horarios y aulas manualmente.</p>
+          <div class="evidence-img-wrap">
+            <img src="img/evidencia_horario_excel.png" alt="Evidencia horario actual en hoja de cálculo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="nav-bar">
-    <span class="nav-hint">Teclas: ← / → o Espacio para avanzar · F para pantalla completa</span>
+    <span class="nav-hint">Teclas: ← / → o Espacio para avanzar · F para pantalla completa · Click en imagen para ampliar</span>
     <div class="nav-controls">
       <button class="nav-btn" id="prevBtn" type="button">← Anterior</button>
-      <span class="counter" id="counter">1 / 7</span>
+      <span class="counter" id="counter">1 / 8</span>
       <button class="nav-btn" id="nextBtn" type="button">Siguiente →</button>
       <button class="nav-btn" id="fsBtn" type="button">Pantalla completa</button>
     </div>
   </div>
 
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-toolbar">
+    <span class="lightbox-caption" id="lightboxCaption">Vista ampliada</span>
+    <div class="lightbox-actions">
+      <button class="lb-btn" id="zoomOutBtn" type="button">−</button>
+      <span class="lb-zoom-label" id="zoomLevel">100%</span>
+      <button class="lb-btn" id="zoomInBtn" type="button">+</button>
+      <button class="lb-btn" id="zoomResetBtn" type="button">Ajustar</button>
+      <button class="lb-btn" id="lightboxCloseBtn" type="button">Cerrar (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lightboxStage">
+    <img id="lightboxImg" src="" alt="Vista ampliada">
+  </div>
 </div>
 
 <script>
@@ -716,6 +913,111 @@
   const nextBtn = document.getElementById("nextBtn");
   const fsBtn = document.getElementById("fsBtn");
   let current = 0;
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxStage = document.getElementById("lightboxStage");
+  const zoomOutBtn = document.getElementById("zoomOutBtn");
+  const zoomInBtn = document.getElementById("zoomInBtn");
+  const zoomResetBtn = document.getElementById("zoomResetBtn");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const zoomLevel = document.getElementById("zoomLevel");
+
+  let scale = 1;
+  let tx = 0;
+  let ty = 0;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let moved = false;
+
+  function applyTransform() {
+    lightboxImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    zoomLevel.textContent = `${Math.round(scale * 100)}%`;
+    lightboxImg.classList.toggle("zoomed", scale > 1);
+  }
+
+  function setZoom(nextScale) {
+    scale = Math.max(1, Math.min(3.5, Number(nextScale.toFixed(2))));
+    if (scale === 1) {
+      tx = 0;
+      ty = 0;
+    }
+    applyTransform();
+  }
+
+  function openLightbox(imgEl) {
+    lightboxImg.src = imgEl.src;
+    lightboxImg.alt = imgEl.alt || "Vista ampliada";
+    lightboxCaption.textContent = `${imgEl.alt || "Imagen"} — Rueda o +/− para zoom · Arrastra para mover`;
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    dragging = false;
+    lightboxImg.classList.remove("dragging");
+  }
+
+  document.querySelectorAll(".diagram-frame img, .evidence-img-wrap img").forEach((imgEl) => {
+    imgEl.addEventListener("click", () => openLightbox(imgEl));
+  });
+
+  zoomInBtn.addEventListener("click", () => setZoom(scale + 0.35));
+  zoomOutBtn.addEventListener("click", () => setZoom(scale - 0.35));
+  zoomResetBtn.addEventListener("click", () => setZoom(1));
+  lightboxCloseBtn.addEventListener("click", closeLightbox);
+
+  lightboxStage.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  lightboxImg.addEventListener("dblclick", (e) => {
+    e.stopPropagation();
+    setZoom(scale > 1 ? 1 : 2);
+  });
+
+  lightboxImg.addEventListener("mousedown", (e) => {
+    if (scale <= 1) return;
+    e.preventDefault();
+    dragging = true;
+    moved = false;
+    startX = e.clientX - tx;
+    startY = e.clientY - ty;
+    lightboxImg.classList.add("dragging");
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    moved = true;
+    tx = e.clientX - startX;
+    ty = e.clientY - startY;
+    applyTransform();
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!dragging) return;
+    dragging = false;
+    lightboxImg.classList.remove("dragging");
+  });
+
+  lightboxStage.addEventListener("click", (e) => {
+    if (moved) {
+      moved = false;
+      return;
+    }
+    if (e.target === lightboxStage) {
+      closeLightbox();
+    }
+  });
 
   function showSlide(index, updateHash = true) {
     const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
@@ -749,6 +1051,23 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("open")) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        setZoom(scale + 0.35);
+      } else if (e.key === "-") {
+        e.preventDefault();
+        setZoom(scale - 0.35);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        setZoom(1);
+      }
+      return;
+    }
+
     if (["ArrowRight", "PageDown", " "].includes(e.key)) {
       e.preventDefault();
       showSlide(current + 1);
