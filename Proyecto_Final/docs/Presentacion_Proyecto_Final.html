@@ -644,7 +644,7 @@
         <div class="kicker">1. Levantamiento del Caso Real</div>
         <h2>Problemática y Alcance de la Solución</h2>
       </div>
-      <div class="badge-num">02 / 08</div>
+      <div class="badge-num">02 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -671,14 +671,49 @@
     </div>
   </section>
 
-  <!-- SLIDE 3: REGLAS DE NEGOCIO -->
+  <!-- SLIDE 3: REQUISITOS FUNCIONALES Y NO FUNCIONALES -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">2. Requisitos y Reglas del Dominio</div>
-        <h2>Reglas de Negocio Implementadas</h2>
+        <div class="kicker">2. Especificación de Requisitos</div>
+        <h2>Requisitos Funcionales (RF) y No Funcionales (RNF)</h2>
       </div>
-      <div class="badge-num">03 / 08</div>
+      <div class="badge-num">03 / 09</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="two-col" style="grid-template-columns: 1.25fr 0.85fr; max-height: 490px;">
+        <div class="card">
+          <h3>Requisitos Funcionales (RF)</h3>
+          <ul style="gap: 7px; font-size: clamp(13px, 1.18vw, 15.5px);">
+            <li><strong>RF-01 Personal y roles:</strong> modelar <code>Persona</code> con herencia hacia <code>Docente</code> y <code>Coordinador</code> y permisos propios.</li>
+            <li><strong>RF-02 Validación con encapsulamiento:</strong> validar correos, perfiles, horas, módulos y estados mediante <code>@property</code> y <code>raise</code>.</li>
+            <li><strong>RF-03 Asignación validada:</strong> registrar materia, horas, docente, día, horario, aula y módulo aplicando reglas de negocio.</li>
+            <li><strong>RF-04 Choques con módulos:</strong> comparar asignaciones con <code>==</code> permitiendo coexistir módulos 1 y 2.</li>
+            <li><strong>RF-05 Cálculo de horas:</strong> sumar horas entre asignaciones con <code>+</code> y proyectar el cuatrimestre con <code>*</code>.</li>
+            <li><strong>RF-06 Cancelación con historial:</strong> cancelar liberando horas y horario sin borrar el registro.</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h3>Requisitos No Funcionales (RNF)</h3>
+          <ul style="gap: 12px; font-size: clamp(13.5px, 1.2vw, 16px);">
+            <li><strong>RNF-01 Modularidad (1 clase = 1 archivo):</strong> cada una de las 6 clases en su propio archivo <code>.py</code> con importaciones limpias desde <code>main.py</code>.</li>
+            <li><strong>RNF-02 Estabilidad ante errores:</strong> ejecución limpia en terminal capturando errores y datos inválidos con <code>try-except</code>.</li>
+            <li><strong>RNF-03 Sin dependencias externas:</strong> Python 3 estándar verificado con pruebas unitarias automatizadas (<code>unittest</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: REGLAS DE NEGOCIO -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">3. Reglas del Dominio</div>
+        <h2>Reglas de Negocio Implementadas (RN)</h2>
+      </div>
+      <div class="badge-num">04 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -735,14 +770,14 @@
     </div>
   </section>
 
-  <!-- SLIDE 4: DIAGRAMA 1 CASOS DE USO -->
+  <!-- SLIDE 5: DIAGRAMA 1 CASOS DE USO -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">3. Análisis Orientado a Objetos · Diagrama 1</div>
+        <div class="kicker">4. Análisis Orientado a Objetos · Diagrama 1</div>
         <h2>Diagrama de Casos de Uso</h2>
       </div>
-      <div class="badge-num">04 / 08</div>
+      <div class="badge-num">05 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -752,14 +787,14 @@
     </div>
   </section>
 
-  <!-- SLIDE 5: DIAGRAMA 2 CLASES UML + PILARES POO -->
+  <!-- SLIDE 6: DIAGRAMA 2 CLASES UML + PILARES POO -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">4. Diseño Orientado a Objetos · Diagrama 2</div>
+        <div class="kicker">5. Diseño Orientado a Objetos · Diagrama 2</div>
         <h2>Diagrama de Clases UML y Pilares POO</h2>
       </div>
-      <div class="badge-num">05 / 08</div>
+      <div class="badge-num">06 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -791,14 +826,14 @@
     </div>
   </section>
 
-  <!-- SLIDE 6: DIAGRAMA 3 FLUJO -->
+  <!-- SLIDE 7: DIAGRAMA 3 FLUJO -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">5. Diseño del Proceso · Diagrama 3</div>
+        <div class="kicker">6. Diseño del Proceso · Diagrama 3</div>
         <h2>Diagrama de Flujo (Asignación y Excepciones)</h2>
       </div>
-      <div class="badge-num">06 / 08</div>
+      <div class="badge-num">07 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -808,14 +843,14 @@
     </div>
   </section>
 
-  <!-- SLIDE 7: DEMOSTRACIÓN EN VIVO -->
+  <!-- SLIDE 8: DEMOSTRACIÓN EN VIVO -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">6. Implementación y Pruebas</div>
+        <div class="kicker">7. Implementación y Pruebas</div>
         <h2>Demostración en Vivo (Código y Terminal)</h2>
       </div>
-      <div class="badge-num">07 / 08</div>
+      <div class="badge-num">08 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -841,22 +876,17 @@
           <p>Consulta de personal, alta manual de clases, detección de choques y cancelación conservando el historial del grupo.</p>
         </div>
       </div>
-
-      <div class="cmd-banner">
-        <span>$ python3 -m unittest discover -s Proyecto_Final/sistema_asignacion -v</span>
-        <span>$ python3 Proyecto_Final/sistema_asignacion/main.py --demo</span>
-      </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: EVIDENCIA DEL LEVANTAMIENTO REAL -->
+  <!-- SLIDE 9: EVIDENCIA DEL LEVANTAMIENTO REAL -->
   <section class="slide">
     <div class="slide-header">
       <div>
-        <div class="kicker">7. Evidencia del Caso Real</div>
+        <div class="kicker">8. Evidencia del Caso Real</div>
         <h2>Evidencia del Levantamiento en Coordinación Académica</h2>
       </div>
-      <div class="badge-num">08 / 08</div>
+      <div class="badge-num">09 / 09</div>
     </div>
 
     <div class="slide-body">
@@ -881,7 +911,7 @@
     <span class="nav-hint">Teclas: ← / → o Espacio para avanzar · F para pantalla completa · Click en imagen para ampliar</span>
     <div class="nav-controls">
       <button class="nav-btn" id="prevBtn" type="button">← Anterior</button>
-      <span class="counter" id="counter">1 / 8</span>
+      <span class="counter" id="counter">1 / 9</span>
       <button class="nav-btn" id="nextBtn" type="button">Siguiente →</button>
       <button class="nav-btn" id="fsBtn" type="button">Pantalla completa</button>
     </div>
